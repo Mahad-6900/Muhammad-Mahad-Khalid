@@ -1,0 +1,38 @@
+<section class="ee-grid">
+  <h2>Tisso vision</h2>
+
+  <div class="ee-grid__wrap">
+    {% for block in section.blocks %}
+      {% assign product = all_products[block.settings.product] %}
+      <div class="ee-card" data-handle="{{ product.handle }}">
+        <!-- Static image from assets -->
+        <img src="{{ 'image.jpg' | asset_url }}" alt="Product Image">
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EE Product Grid",
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "EE Grid" }
+  ]
+}
+{% endschema %}
+
+<script src="{{ 'ee.js' | asset_url }}" defer></script>

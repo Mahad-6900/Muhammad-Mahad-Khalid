@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "banner": {
+      "type": "ee-banner"
+    },
+    "grid": {
+      "type": "ee-grid"
+    }
+  },
+  "order": ["banner", "grid"]
+}
